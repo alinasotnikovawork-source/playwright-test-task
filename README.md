@@ -56,6 +56,35 @@ npm run test:report   # open the last HTML report
 
 The suite lives in `tests/`.
 
+### Python (pytest + Playwright)
+
+The same suite is also available in Python under `python/`, using `pytest` and
+[`pytest-playwright`](https://pypi.org/project/pytest-playwright/). It's a line-for-line
+port — same scenarios, same locators, same existing quirks — kept purely so the project can be
+exercised from either language. The TypeScript suite in `tests/` remains the source of truth;
+changes there should be mirrored here.
+
+Setup (Codespaces runs this automatically via `postCreateCommand`; do it manually on a local machine):
+
+```bash
+cd python
+pip install -r requirements.txt
+python -m playwright install --with-deps chromium
+```
+
+With the app running (`npm start` from the repo root, in another terminal):
+
+```bash
+cd python
+pytest                 # run the full suite headlessly
+pytest --headed        # run with a visible browser
+pytest -k test_auth    # run a single file/test by name
+```
+
+Reports: this suite is set up with `--screenshot=only-on-failure` and
+`--tracing=retain-on-failure` (see `python/pytest.ini`), writing into `python/test-results/`.
+Open a trace with `playwright show-trace python/test-results/.../trace.zip`.
+
 ## Your assignment
 
 Budget roughly **2–3 hours**. You do not need to finish everything — prioritize and be ready to explain your choices and trade-offs.

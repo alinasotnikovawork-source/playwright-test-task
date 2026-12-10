@@ -18,7 +18,8 @@
       "Bash(kill -9 45805)",
       "Bash(pkill -f \"vite --host\")",
       "Bash(lsof -i :3001 -sTCP:LISTEN)",
-      "Bash(lsof -i :5173 -sTCP:LISTEN)"
+      "Bash(lsof -i :5173 -sTCP:LISTEN)",
+      "Bash(pip3 --version)"
     ]
   }
 }

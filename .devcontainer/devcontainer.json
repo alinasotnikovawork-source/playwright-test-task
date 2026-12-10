@@ -12,10 +12,15 @@
       "onAutoForward": "silent"
     }
   },
-  "postCreateCommand": "npm install && npx playwright install --with-deps chromium",
+  "features": {
+    "ghcr.io/devcontainers/features/python:1": {
+      "version": "3.12"
+    }
+  },
+  "postCreateCommand": "npm install && npx playwright install --with-deps chromium && python3 -m pip install -r python/requirements.txt && python3 -m playwright install --with-deps chromium",
   "customizations": {
     "vscode": {
-      "extensions": ["ms-playwright.playwright", "dbaeumer.vscode-eslint"]
+      "extensions": ["ms-playwright.playwright", "dbaeumer.vscode-eslint", "ms-python.python"]
     }
   },
   "remoteUser": "node"

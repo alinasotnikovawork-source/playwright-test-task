@@ -5,3 +5,7 @@ playwright-report
 .DS_Store
 *.local
 GUIDE.md
+__pycache__
+.pytest_cache
+python/.venv
+python/venv
