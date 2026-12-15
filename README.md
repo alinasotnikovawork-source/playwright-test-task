@@ -21,6 +21,13 @@ password: password123
 
 ## Running it
 
+**Doing the exercise in Python?** You don't need to run the app or install Node.js. It's already
+deployed at https://playwright-test-task.onrender.com, and the Python tests use that URL by default.
+Go straight to [Python (pytest + Playwright)](#python-pytest--playwright).
+
+The app sleeps when nobody is using it, so open the URL first and wait for the login page (up to about
+a minute).
+
 ### Option A — GitHub Codespaces
 
 Open this repository in a Codespace. Setup runs automatically (`npm install` and Playwright's browser install). Once it finishes:
@@ -46,15 +53,14 @@ Then visit http://localhost:5173.
 ## Running the tests
 
 The suite exists in TypeScript and Python. **Pick the language you're most comfortable with** — you
-only need to work in one of them. Either way, keep the app running with `npm start` in a separate
-terminal.
+only need to work in one of them.
 
 Using a Codespace? Read [Seeing the browser in Codespaces](#seeing-the-browser-in-codespaces)
 before running headed or debug mode.
 
 ### TypeScript (Playwright Test)
 
-From the repo root:
+Keep the app running with `npm start` in a separate terminal. Then, from the repo root:
 
 ```bash
 npm test              # run the full suite headlessly
@@ -75,24 +81,37 @@ port — same scenarios, same locators, same existing quirks — so you can do t
 language. If you choose Python, make your changes in `python/tests/`; you don't need to mirror them
 in the TypeScript suite.
 
-Setup (Codespaces runs this automatically via `postCreateCommand`; do it manually on a local machine):
+Requirements: Python 3.9+. Codespaces does this setup automatically; on your own machine, run:
 
 ```bash
 cd python
+python3 -m venv .venv
+source .venv/bin/activate        # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-python -m playwright install --with-deps chromium
+python -m playwright install chromium
 ```
 
-With the app running (`npm start` from the repo root, in another terminal):
+Check your setup. A browser should open and the test should pass:
 
 ```bash
-cd python
+pytest --headed -k test_auth
+```
+
+Other useful commands, all from the `python` folder:
+
+```bash
 pytest                 # run the full suite headlessly
 pytest --headed        # run with a visible browser
 pytest --headed --slowmo 500              # same, slowed down so you can follow it
 PWDEBUG=1 pytest -s --headed -k test_auth   # step through one file with the Inspector
 pytest -k test_auth    # run a single file/test by name
 ```
+
+`PWDEBUG=1 pytest ...` is for macOS and Linux. In Windows PowerShell, run `$env:PWDEBUG=1` first, then the
+`pytest` command.
+
+To test a local copy of the app instead, run `npm start` from the repo root and add
+`--base-url http://localhost:5173` to any `pytest` command.
 
 Reports: this suite is set up with `--screenshot=only-on-failure` and
 `--tracing=retain-on-failure` (see `python/pytest.ini`), writing into `python/test-results/`.

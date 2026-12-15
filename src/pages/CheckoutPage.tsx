@@ -16,7 +16,7 @@ export function CheckoutPage() {
   useEffect(() => {
     if (!cart) return;
     setCalculating(true);
-    const timer = setTimeout(() => setCalculating(false), 1200);
+    const timer = setTimeout(() => setCalculating(false), 3000);
     return () => clearTimeout(timer);
   }, [cart]);
 
