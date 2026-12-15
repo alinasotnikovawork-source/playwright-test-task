@@ -45,12 +45,23 @@ Then visit http://localhost:5173.
 
 ## Running the tests
 
-With the app running (`npm start` in one terminal):
+The suite exists in TypeScript and Python. **Pick the language you're most comfortable with** — you
+only need to work in one of them. Either way, keep the app running with `npm start` in a separate
+terminal.
+
+Using a Codespace? Read [Seeing the browser in Codespaces](#seeing-the-browser-in-codespaces)
+before running headed or debug mode.
+
+### TypeScript (Playwright Test)
+
+From the repo root:
 
 ```bash
 npm test              # run the full suite headlessly
 npm run test:headed   # run with a visible browser
-npm run test:ui       # Playwright's UI mode, useful for debugging
+npm run test:debug -- tests/auth.spec.ts   # step through one file with the Inspector
+npm run test:ui       # Playwright's UI mode, useful for debugging (local machine)
+npm run test:ui:codespaces   # UI mode in a Codespace: open forwarded port 8080
 npm run test:report   # open the last HTML report
 ```
 
@@ -60,9 +71,9 @@ The suite lives in `tests/`.
 
 The same suite is also available in Python under `python/`, using `pytest` and
 [`pytest-playwright`](https://pypi.org/project/pytest-playwright/). It's a line-for-line
-port — same scenarios, same locators, same existing quirks — kept purely so the project can be
-exercised from either language. The TypeScript suite in `tests/` remains the source of truth;
-changes there should be mirrored here.
+port — same scenarios, same locators, same existing quirks — so you can do the exercise in either
+language. If you choose Python, make your changes in `python/tests/`; you don't need to mirror them
+in the TypeScript suite.
 
 Setup (Codespaces runs this automatically via `postCreateCommand`; do it manually on a local machine):
 
@@ -78,12 +89,30 @@ With the app running (`npm start` from the repo root, in another terminal):
 cd python
 pytest                 # run the full suite headlessly
 pytest --headed        # run with a visible browser
+pytest --headed --slowmo 500              # same, slowed down so you can follow it
+PWDEBUG=1 pytest -s --headed -k test_auth   # step through one file with the Inspector
 pytest -k test_auth    # run a single file/test by name
 ```
 
 Reports: this suite is set up with `--screenshot=only-on-failure` and
 `--tracing=retain-on-failure` (see `python/pytest.ini`), writing into `python/test-results/`.
-Open a trace with `playwright show-trace python/test-results/.../trace.zip`.
+From `python/`, open a trace with `playwright show-trace test-results/.../trace.zip`. In a Codespace, add
+`--host 0.0.0.0 --port 9323` before the path and open forwarded port 9323.
+
+### Seeing the browser in Codespaces
+
+A Codespace has no screen of its own, so this one includes a small virtual desktop. Headed and debug
+browser windows open there, for both TypeScript and Python:
+
+1. In the **Ports** tab, open port **6080** ("Desktop") in your browser.
+2. Click **Connect** and enter the password `vscode`.
+3. Run a headed or debug command from the Codespace terminal. The window appears in the desktop tab.
+
+To pause at a specific line, add `await page.pause()` (TypeScript) or `page.pause()` (Python) and run
+headed. For TypeScript, add `-- --workers=1` to `npm run test:headed` to open one window at a time.
+
+If you see `Missing X server or $DISPLAY`, your Codespace was created before the desktop was added: run
+**Codespaces: Rebuild Container** from the Command Palette. Keep the forwarded ports private.
 
 ## Your assignment
 

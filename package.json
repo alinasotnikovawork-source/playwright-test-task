@@ -12,6 +12,7 @@
     "build": "tsc --noEmit && vite build",
     "test": "playwright test",
     "test:headed": "playwright test --headed",
+    "test:debug": "playwright test --debug",
     "test:ui": "playwright test --ui",
     "test:ui:codespaces": "playwright test --ui-host=0.0.0.0 --ui-port=8080",
     "test:report": "playwright show-report"
