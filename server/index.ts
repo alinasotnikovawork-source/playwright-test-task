@@ -1,9 +1,11 @@
+import { existsSync } from 'node:fs';
+import path from 'node:path';
 import express from 'express';
 import { events } from './data';
 import type { EventRecord } from './data';
 
 const app = express();
-const PORT = 3001;
+const PORT = Number(process.env.PORT ?? 3001);
 
 const VALID_EMAIL = 'admin@example.com';
 const VALID_PASSWORD = 'password123';
@@ -78,6 +80,17 @@ app.post('/api/bookings', (req, res) => {
     });
   }, 400);
 });
+
+// When deployed, this server also serves the built frontend (`npm run build`).
+// In development, Vite serves it on port 5173 instead.
+const distDir = path.resolve('dist');
+
+if (existsSync(distDir)) {
+  app.use(express.static(distDir));
+  app.get(/^\/(?!api\/)/, (_req, res) => {
+    res.sendFile(path.join(distDir, 'index.html'));
+  });
+}
 
 app.listen(PORT, () => {
   console.log(`API server listening on http://localhost:${PORT}`);

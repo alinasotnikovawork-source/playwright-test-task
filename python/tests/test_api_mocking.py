@@ -19,12 +19,12 @@ def test_mocked_event_displays_mocked_availability(page: Page) -> None:
 
     page.route("**/api/events/event-1*", handle_route)
 
-    page.goto("http://localhost:5173/login")
+    page.goto("/login")
     page.locator("#email").fill("admin@example.com")
     page.locator("#password").fill("password123")
     page.locator(".login-button").click()
-    expect(page).to_have_url("http://localhost:5173/events")
+    expect(page).to_have_url("/events")
 
-    page.goto("http://localhost:5173/events/event-1")
+    page.goto("/events/event-1")
 
     expect(page.get_by_text("10 tickets available")).to_be_visible()

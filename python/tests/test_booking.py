@@ -6,12 +6,12 @@ from helpers.common import click_element
 
 
 def test_complete_event_flow_works(page: Page) -> None:
-    page.goto("http://localhost:5173/login")
+    page.goto("/login")
     page.locator("#email").fill("admin@example.com")
     page.locator("#password").fill("password123")
     page.locator(".login-button").click()
 
-    expect(page).to_have_url("http://localhost:5173/events")
+    expect(page).to_have_url("/events")
 
     page.get_by_label("Search events").fill("Playwright")
     expect(page.get_by_text("Advanced Playwright Workshop")).to_be_visible()
@@ -23,7 +23,7 @@ def test_complete_event_flow_works(page: Page) -> None:
     page.get_by_label("Number of tickets").fill("2")
     page.get_by_test_id("add-to-cart-main").click()
 
-    expect(page).to_have_url("http://localhost:5173/checkout")
+    expect(page).to_have_url("/checkout")
     expect(page.locator(".cart-item")).to_contain_text("Advanced Playwright Workshop")
 
     page.get_by_label("Full name").fill("Jane Doe")
@@ -38,7 +38,7 @@ def test_complete_event_flow_works(page: Page) -> None:
 
 
 def test_booking_confirmation_displays_the_total(page: Page) -> None:
-    page.goto("http://localhost:5173/login")
+    page.goto("/login")
     page.locator("#email").fill("admin@example.com")
     page.locator("#password").fill("password123")
     click_element(page, ".login-button")
