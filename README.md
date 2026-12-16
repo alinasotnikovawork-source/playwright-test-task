@@ -113,10 +113,34 @@ pytest -k test_auth    # run a single file/test by name
 To test a local copy of the app instead, run `npm start` from the repo root and add
 `--base-url http://localhost:5173` to any `pytest` command.
 
-Reports: this suite is set up with `--screenshot=only-on-failure` and
-`--tracing=retain-on-failure` (see `python/pytest.ini`), writing into `python/test-results/`.
-From `python/`, open a trace with `playwright show-trace test-results/.../trace.zip`. In a Codespace, add
-`--host 0.0.0.0 --port 9323` before the path and open forwarded port 9323.
+#### Opening a trace
+
+A trace is a recording of a test run: every step with page snapshots, network calls and errors. Failed
+tests save one automatically, along with a screenshot, in `python/test-results/`.
+
+From the `python` folder:
+
+1. Run the tests. Every failed test saves a trace:
+
+   ```bash
+   pytest
+   ```
+
+   Passing tests don't save one. If you need it, add `--tracing=on`.
+
+2. Open the trace. Replace `<folder>` with the failed test's folder name in `test-results`:
+
+   ```bash
+   # On your own machine: opens in a new window
+   playwright show-trace test-results/<folder>/trace.zip
+
+   # In a Codespace: then open port 9323 from the Ports tab
+   playwright show-trace --host 0.0.0.0 --port 9323 test-results/<folder>/trace.zip
+   ```
+
+3. Close the window, or press `Ctrl+C` in the terminal, when you're done.
+
+Each `pytest` run clears `test-results/`, so open the trace before running the tests again.
 
 ### Seeing the browser in Codespaces
 
